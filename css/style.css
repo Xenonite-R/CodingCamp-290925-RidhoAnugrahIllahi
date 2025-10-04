@@ -1,0 +1,273 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Orbitron", sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #0d0d1a, #050510 70%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+    color: #f1f1f1;
+}
+
+.todo-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 35px;
+    border-radius: 18px;
+    background: rgba(10, 10, 25, 0.85);
+    border: 2px solid rgba(0, 255, 255, 0.4);
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.3),
+                inset 0 0 30px rgba(255, 0, 150, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.todo-container::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        rgba(0,255,255,0.2),
+        rgba(255,0,200,0.2),
+        rgba(0,255,200,0.2),
+        rgba(0,255,255,0.2)
+    );
+    animation: spin 20s linear infinite;
+    z-index: 0;
+}
+@keyframes spin {
+    0% { transform: rotate(0); }
+    100% { transform: rotate(360deg); }
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #00fff7;
+    text-shadow: 0 0 20px #00fff7, 0 0 40px #ff00d4;
+    position: relative;
+    z-index: 1;
+}
+
+.todo-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.todo-form input[type="text"],
+.todo-form input[type="date"] {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid #00fff7;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.todo-form input:focus {
+    outline: none;
+    border-color: #ff00d4;
+    box-shadow: 0 0 15px #00fff7, 0 0 25px #ff00d4;
+}
+
+.todo-form input::placeholder {
+    color: #fff;
+    opacity: 0.8; 
+}
+
+.todo-form input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); 
+    cursor: pointer;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 2px solid #00fff7;
+    background: transparent;
+    color: #00fff7;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.25s ease;
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 300%;
+    background: linear-gradient(120deg, transparent, rgba(0,255,255,0.4), transparent);
+    transform: skewY(45deg);
+    transition: 0.3s;
+    opacity: 0.6;
+}
+
+button:hover::before {
+    top: -30%;
+}
+
+button:hover {
+    color: #ff00d4;
+    border-color: #ff00d4;
+    box-shadow: 0 0 15px #00fff7, 0 0 30px #ff00d4;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* ===== ACTIONS ===== */
+.todo-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 15px;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.todo-actions-left {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+}
+
+.todo-actions-right {
+    display: flex;
+    align-items: center;
+}
+
+/* ===== TABLE ===== */
+.todo-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 20px rgba(0,255,255,0.2);
+}
+
+.todo-table thead {
+    background: rgba(0, 255, 255, 0.2);
+}
+
+.todo-table th {
+    padding: 14px;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #ff00d4;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+}
+
+.todo-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+    color: #eee;
+    transition: all 0.2s ease;
+}
+
+.todo-table tr:hover td {
+    background: rgba(255, 0, 212, 0.15);
+    color: #00fff7;
+    transform: scale(1.01);
+}
+
+/* ===== STATUS ===== */
+.status {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.status.pending {
+    color: #ffae00;
+    border: 1px solid #ffae00;
+    text-shadow: 0 0 8px #ffae00;
+}
+
+.status.finished {
+    color: #00ff95;
+    border: 1px solid #00ff95;
+    text-shadow: 0 0 8px #00ff95;
+    text-decoration: line-through;
+}
+
+/* ===== NO TASK ===== */
+.no-task {
+    text-align: center;
+    padding: 15px;
+    color: #aaa;
+    font-style: italic;
+}
+
+/* ===== CUSTOM STYLE FILTER DATE INPUT ===== */
+#filter-date {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00fff7;
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+#filter-date::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#filter-date:focus {
+    outline: none;
+    border-color: #ff00d4;
+    box-shadow: 0 0 15px #00fff7, 0 0 25px #ff00d4;
+}
+
+#filter-date::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(150%) sepia(100%) saturate(500%) hue-rotate(160deg);
+    cursor: pointer;
+}
+
+#filter-date::-webkit-datetime-edit {
+    color: #fff;
+    letter-spacing: 1px;
+}
+
